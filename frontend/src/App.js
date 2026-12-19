@@ -6,6 +6,8 @@ import Dashboard from './pages/Dashboard';
 import AuthPage from './pages/AuthPage';
 import PremiumPage from './pages/PremiumPage';
 import KhaltiCallback from './pages/KhaltiCallback';
+import TermsPage from './pages/TermsPage';
+import PrivacyPage from './pages/PrivacyPage';
 import './index.css';
 
 export default function App() {
@@ -14,6 +16,8 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path="/login" element={<AuthPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/khalti-payment" element={<PrivateRoute><KhaltiCallback /></PrivateRoute>} />
           <Route path="/premium" element={<PrivateRoute><PremiumPage /></PrivateRoute>} />
           <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
