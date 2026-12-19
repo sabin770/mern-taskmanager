@@ -104,7 +104,7 @@ const styles = {
   },
   progressFill: {
     height: '100%',
-    background: 'linear-gradient(90deg, var(--accent), var(--green))',
+    background: 'var(--accent)',
     borderRadius: '3px',
     transition: 'width 0.5s ease',
   },
