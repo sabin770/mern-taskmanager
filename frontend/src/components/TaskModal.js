@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { CloseIcon } from './icons';
 
 const EMPTY = { title: '', description: '', status: 'todo', priority: 'medium', dueDate: '', tags: '' };
 
@@ -43,8 +44,8 @@ export default function TaskModal({ task, onSave, onClose }) {
     <div style={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div style={styles.modal} className="fade-in">
         <div style={styles.header}>
-          <h2 style={styles.title}>{isEdit ? 'Edit Task' : 'New Task'}</h2>
-          <button onClick={onClose} style={styles.closeBtn}>✕</button>
+          <h2 style={styles.title}>{isEdit ? 'Edit task' : 'New task'}</h2>
+          <button onClick={onClose} style={styles.closeBtn}><CloseIcon /></button>
         </div>
 
         <form onSubmit={handleSubmit} style={styles.form}>
@@ -93,7 +94,7 @@ export default function TaskModal({ task, onSave, onClose }) {
           </div>
 
           <div className="form-group">
-            <label>Due Date</label>
+            <label>Due date</label>
             <input
               className="form-control"
               name="dueDate"
@@ -116,8 +117,12 @@ export default function TaskModal({ task, onSave, onClose }) {
 
           <div style={styles.actions}>
             <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-            <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Task'}
+            <button
+              type="submit"
+              className={`btn btn-primary${loading ? ' btn-progress' : ''}`}
+              disabled={loading}
+            >
+              {loading ? 'Saving' : isEdit ? 'Save changes' : 'Create task'}
             </button>
           </div>
         </form>
@@ -130,8 +135,7 @@ const styles = {
   overlay: {
     position: 'fixed',
     inset: 0,
-    background: 'rgba(0,0,0,0.6)',
-    backdropFilter: 'blur(4px)',
+    background: 'rgba(0,0,0,0.55)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -146,7 +150,6 @@ const styles = {
     maxWidth: '520px',
     maxHeight: '90vh',
     overflowY: 'auto',
-    boxShadow: '0 24px 60px rgba(0,0,0,0.5)',
   },
   header: {
     display: 'flex',
@@ -165,6 +168,7 @@ const styles = {
     padding: '4px 8px',
     borderRadius: '6px',
     transition: 'background 0.2s',
+    display: 'flex',
   },
   form: {
     display: 'flex',
