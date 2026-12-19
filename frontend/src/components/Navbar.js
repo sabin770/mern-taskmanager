@@ -1,9 +1,12 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { MarkIcon, PlusIcon, CrownIcon } from './icons';
+import useMagnetic from '../hooks/useMagnetic';
 
 export default function Navbar({ onNewTask }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const newTaskMagnet = useMagnetic(6);
 
   const initials = user?.name
     ?.split(' ')
@@ -15,17 +18,24 @@ export default function Navbar({ onNewTask }) {
   return (
     <nav style={styles.nav}>
       <div style={styles.logo}>
-        <div style={styles.logoIcon}>✦</div>
+        <div style={styles.logoIcon}><MarkIcon /></div>
         <span style={styles.logoText}>TaskFlow</span>
       </div>
 
       <div style={styles.right}>
-        <button className="btn btn-premium" onClick={() => navigate('/premium')} style={styles.premiumBtn}>
-          ⭐ Premium
+        <button className="btn" onClick={() => navigate('/premium')} style={styles.premiumBtn}>
+          <CrownIcon /> Premium
         </button>
 
-        <button className="btn btn-primary" onClick={onNewTask} style={styles.newBtn}>
-          <span style={{ fontSize: '1.1rem', lineHeight: 1 }}>+</span>
+        <button
+          ref={newTaskMagnet.ref}
+          onMouseMove={newTaskMagnet.onMouseMove}
+          onMouseLeave={newTaskMagnet.onMouseLeave}
+          className="btn btn-primary"
+          onClick={onNewTask}
+          style={styles.newBtn}
+        >
+          <PlusIcon />
           New Task
         </button>
 
@@ -53,7 +63,6 @@ const styles = {
     position: 'sticky',
     top: 0,
     zIndex: 50,
-    backdropFilter: 'blur(10px)',
   },
   logo: {
     display: 'flex',
@@ -64,11 +73,11 @@ const styles = {
     width: '32px',
     height: '32px',
     background: 'var(--accent)',
-    borderRadius: '8px',
+    borderRadius: 'var(--radius)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontSize: '16px',
+    fontSize: '18px',
     color: '#fff',
   },
   logoText: {
@@ -84,12 +93,10 @@ const styles = {
   },
   premiumBtn: {
     padding: '8px 16px',
-    background: 'linear-gradient(135deg, #f59e0b, #ef4444)',
-    border: 'none',
-    color: 'white',
+    background: 'var(--surface2)',
+    border: '1px solid var(--border)',
+    color: 'var(--gold)',
     fontWeight: '600',
-    cursor: 'pointer',
-    borderRadius: '8px',
     fontSize: '0.875rem',
   },
   newBtn: {
