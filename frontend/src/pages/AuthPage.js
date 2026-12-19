@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
+import { MarkIcon } from '../components/icons';
+import useMagnetic from '../hooks/useMagnetic';
 
 export default function AuthPage() {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
@@ -9,6 +11,7 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false);
   const { login, register } = useAuth();
   const navigate = useNavigate();
+  const submitMagnet = useMagnetic(5);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -34,7 +37,7 @@ export default function AuthPage() {
       <div style={styles.card} className="fade-in">
         {/* Logo */}
         <div style={styles.logo}>
-          <div style={styles.logoIcon}>✦</div>
+          <div style={styles.logoIcon}><MarkIcon /></div>
           <span style={styles.logoText}>TaskFlow</span>
         </div>
 
@@ -50,7 +53,7 @@ export default function AuthPage() {
         <form onSubmit={handleSubmit} style={styles.form}>
           {mode === 'register' && (
             <div className="form-group">
-              <label>Full Name</label>
+              <label>Full name</label>
               <input
                 className="form-control"
                 name="name"
@@ -82,7 +85,7 @@ export default function AuthPage() {
               className="form-control"
               name="password"
               type="password"
-              placeholder="••••••••"
+              placeholder="Enter your password"
               value={form.password}
               onChange={handleChange}
               required
@@ -91,12 +94,15 @@ export default function AuthPage() {
           </div>
 
           <button
+            ref={submitMagnet.ref}
+            onMouseMove={submitMagnet.onMouseMove}
+            onMouseLeave={submitMagnet.onMouseLeave}
             type="submit"
-            className="btn btn-primary"
+            className={`btn btn-primary${loading ? ' btn-progress' : ''}`}
             style={{ width: '100%', justifyContent: 'center', padding: '13px', fontSize: '1rem', marginTop: 4 }}
             disabled={loading}
           >
-            {loading ? 'Please wait...' : mode === 'login' ? 'Sign In' : 'Create Account'}
+            {loading ? 'Please wait' : mode === 'login' ? 'Sign in' : 'Create account'}
           </button>
         </form>
 
@@ -106,7 +112,7 @@ export default function AuthPage() {
             onClick={() => setMode(mode === 'login' ? 'register' : 'login')}
             style={styles.toggleBtn}
           >
-            {mode === 'login' ? 'Register' : 'Sign In'}
+            {mode === 'login' ? 'Register' : 'Sign in'}
           </button>
         </p>
 
@@ -122,6 +128,14 @@ export default function AuthPage() {
             </button>
           </div>
         )}
+
+        {mode === 'register' && (
+          <p style={styles.legal}>
+            By creating an account you agree to the{' '}
+            <Link to="/terms" style={styles.legalLink}>Terms of Service</Link> and{' '}
+            <Link to="/privacy" style={styles.legalLink}>Privacy Policy</Link>.
+          </p>
+        )}
       </div>
     </div>
   );
@@ -134,7 +148,7 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     padding: '24px',
-    background: 'radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.12) 0%, transparent 60%)',
+    background: 'var(--bg)',
   },
   card: {
     background: 'var(--surface)',
@@ -143,7 +157,6 @@ const styles = {
     padding: '40px',
     width: '100%',
     maxWidth: '420px',
-    boxShadow: 'var(--shadow)',
   },
   logo: {
     display: 'flex',
@@ -155,11 +168,11 @@ const styles = {
     width: '36px',
     height: '36px',
     background: 'var(--accent)',
-    borderRadius: '10px',
+    borderRadius: 'var(--radius)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontSize: '18px',
+    fontSize: '20px',
     color: '#fff',
   },
   logoText: {
@@ -209,5 +222,16 @@ const styles = {
     padding: 0,
     textDecoration: 'underline',
     textDecorationStyle: 'dashed',
+  },
+  legal: {
+    marginTop: '18px',
+    textAlign: 'center',
+    color: 'var(--text-muted)',
+    fontSize: '0.75rem',
+    lineHeight: 1.6,
+  },
+  legalLink: {
+    color: 'var(--accent-light)',
+    textDecoration: 'underline',
   },
 };
