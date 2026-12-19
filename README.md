@@ -1,4 +1,4 @@
-# ✦ TaskFlow — Full-Stack MERN Task Manager
+#  TaskFlow — Full-Stack MERN Task Manager
 
 **Live Demo:** https://taskmanagernp-ashen.vercel.app
 
@@ -6,7 +6,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Auth Page
 ![](screenshots/login.png)
@@ -31,7 +31,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-## 🌐 Deployment Stack
+##  Deployment Stack
 
 | Service | Platform | Purpose |
 |---------|----------|---------|
@@ -48,7 +48,7 @@ Backend:   https://practical-appreciation-production.up.railway.app
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 mern-taskmanager/
@@ -109,7 +109,7 @@ mern-taskmanager/
 
 ---
 
-## ✨ Features
+##  Features
 
 ### Backend
 - **JWT Authentication** — Register, login, protected routes
@@ -123,10 +123,10 @@ mern-taskmanager/
 - **Payment Tracking** — Full transaction history in MongoDB
 
 ### Premium Features
-- 🔔 **Email Reminders** — Daily task deadline reminders at 8 AM
-- 📧 **Payment Receipt** — Beautiful HTML receipt via email
-- 👑 **Premium Badge** — Visible badge in navbar
-- ⚙️ **Notification Settings** — Control reminder frequency
+-  **Email Reminders** — Daily task deadline reminders at 8 AM
+-  **Payment Receipt** — Beautiful HTML receipt via email
+-  **Premium Badge** — Visible badge in navbar
+-  **Notification Settings** — Control reminder frequency
 
 ### Frontend
 - Auth flow with JWT stored in localStorage
@@ -140,7 +140,7 @@ mern-taskmanager/
 
 ---
 
-## 🛠️ Local Setup
+##  Local Setup
 
 ### Prerequisites
 - Node.js v18+
@@ -202,7 +202,7 @@ OTP:    987654
 
 ---
 
-## 🚀 Production Deployment
+##  Production Deployment
 
 ### Database — MongoDB Atlas (Free)
 1. Create account at [cloud.mongodb.com](https://cloud.mongodb.com)
@@ -247,7 +247,7 @@ REACT_APP_API_URL=https://your-railway-url.railway.app/api
 
 ---
 
-## 🔌 API Reference
+##  API Reference
 
 ### Auth
 | Method | Endpoint | Description | Auth |
@@ -288,7 +288,7 @@ REACT_APP_API_URL=https://your-railway-url.railway.app/api
 
 ---
 
-## 💳 Payment Flow
+##  Payment Flow
 
 ```
 User clicks "Upgrade to Premium"
@@ -309,12 +309,12 @@ MongoDB updated: isPremium = true
     ↓
 Receipt email sent via Resend
     ↓
-User sees 👑 Premium badge
+User sees Premium badge //cloudinary 
 ```
 
 ---
 
-## 📧 Email System (Resend)
+##  Email System (Resend)
 
 Three automated emails:
 
@@ -329,7 +329,7 @@ Three automated emails:
 
 ---
 
-## 🧰 Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -351,7 +351,7 @@ Three automated emails:
 
 ---
 
-## 🐛 Known Issues & Solutions
+##  Known Issues & Solutions
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
@@ -363,12 +363,12 @@ Three automated emails:
 
 ---
 
-## 📝 License
+##  License
 MIT
 
 ---
 
-## 👨‍💻 Author
+##  Author
 
 **Sabin Sapkota**
 - GitHub: [@sabin770](https://github.com/sabin770)
@@ -376,11 +376,13 @@ MIT
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - [Khalti](https://khalti.com) — Nepal's leading payment gateway
 - [Resend](https://resend.com) — Modern email API
-- [Railway](https://railway.app) — Simple cloud deployments
+- [Railway](https://railway.app) — Simple cloud deployments //Expired
+- [Render](https://render.com/) — Backend hosting
 - [Vercel](https://vercel.com) — Frontend hosting
 - [MongoDB Atlas](https://cloud.mongodb.com) — Cloud database
+
 - All open-source contributors
