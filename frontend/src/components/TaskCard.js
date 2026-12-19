@@ -1,8 +1,12 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
+import { MoreIcon, EditIcon, CycleIcon, TrashIcon, CalendarIcon, AlertIcon } from './icons';
+import HoldButton from './HoldButton';
+import useTilt from '../hooks/useTilt';
 
 export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const tilt = useTilt(4);
 
   const statusCycle = { todo: 'in-progress', 'in-progress': 'completed', completed: 'todo' };
   const statusLabel = { todo: 'To Do', 'in-progress': 'In Progress', completed: 'Completed' };
@@ -13,7 +17,13 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
     new Date(task.dueDate) < new Date();
 
   return (
-    <div style={styles.card} className="fade-in">
+    <div
+      ref={tilt.ref}
+      onMouseMove={tilt.onMouseMove}
+      onMouseLeave={tilt.onMouseLeave}
+      style={styles.card}
+      className="fade-in"
+    >
       {/* Top row */}
       <div style={styles.topRow}>
         <div style={styles.badges}>
@@ -21,24 +31,26 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
           <span className={`badge badge-${task.priority}`}>{task.priority}</span>
         </div>
         <div style={styles.menuWrapper}>
-          <button style={styles.menuBtn} onClick={() => setMenuOpen(!menuOpen)}>⋯</button>
+          <button style={styles.menuBtn} onClick={() => setMenuOpen(!menuOpen)}><MoreIcon /></button>
           {menuOpen && (
-            <div style={styles.dropdown}>
+            <div style={styles.dropdown} className="menu-pop">
               <button onClick={() => { onEdit(task); setMenuOpen(false); }} style={styles.dropdownItem}>
-                ✏️ Edit
+                <EditIcon /> Edit
               </button>
               <button
                 onClick={() => { onStatusChange(task._id, statusCycle[task.status]); setMenuOpen(false); }}
                 style={styles.dropdownItem}
               >
-                🔄 Move to {statusLabel[statusCycle[task.status]]}
+                <CycleIcon /> Move to {statusLabel[statusCycle[task.status]]}
               </button>
-              <button
-                onClick={() => { onDelete(task._id); setMenuOpen(false); }}
-                style={{ ...styles.dropdownItem, color: 'var(--red)' }}
+              <HoldButton
+                onConfirm={() => { onDelete(task._id); setMenuOpen(false); }}
+                style={{ ...styles.dropdownItem, color: 'var(--red)', width: '100%' }}
               >
-                🗑️ Delete
-              </button>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                  <TrashIcon /> Hold to delete
+                </span>
+              </HoldButton>
             </div>
           )}
         </div>
@@ -71,7 +83,7 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
       <div style={styles.footer}>
         {task.dueDate ? (
           <span style={{ ...styles.dueDate, color: isOverdue ? 'var(--red)' : 'var(--text-muted)' }}>
-            {isOverdue ? '⚠️' : '📅'} {format(new Date(task.dueDate), 'MMM d, yyyy')}
+            {isOverdue ? <AlertIcon /> : <CalendarIcon />} {format(new Date(task.dueDate), 'MMM d, yyyy')}
           </span>
         ) : (
           <span />
@@ -93,9 +105,10 @@ const styles = {
     display: 'flex',
     flexDirection: 'column',
     gap: '12px',
-    transition: 'border-color 0.2s, transform 0.2s',
+    transition: 'border-color 0.2s',
     cursor: 'default',
     position: 'relative',
+    willChange: 'transform',
   },
   topRow: {
     display: 'flex',
@@ -113,11 +126,12 @@ const styles = {
   menuBtn: {
     background: 'none',
     color: 'var(--text-muted)',
-    fontSize: '1.2rem',
-    padding: '2px 8px',
+    fontSize: '1.1rem',
+    padding: '4px 8px',
     borderRadius: '6px',
     lineHeight: 1,
     transition: 'background 0.15s',
+    display: 'flex',
   },
   dropdown: {
     position: 'absolute',
@@ -126,13 +140,15 @@ const styles = {
     background: 'var(--surface2)',
     border: '1px solid var(--border)',
     borderRadius: 'var(--radius)',
-    minWidth: '180px',
+    minWidth: '190px',
     zIndex: 10,
-    boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
     overflow: 'hidden',
+    transformOrigin: 'top right',
   },
   dropdownItem: {
-    display: 'block',
+    display: 'flex',
+    alignItems: 'center',
+    gap: 8,
     width: '100%',
     textAlign: 'left',
     padding: '10px 14px',
@@ -165,7 +181,7 @@ const styles = {
   tag: {
     fontSize: '0.75rem',
     color: 'var(--accent-light)',
-    background: 'var(--accent-glow)',
+    background: 'var(--accent-wash)',
     padding: '2px 8px',
     borderRadius: '20px',
   },
@@ -180,6 +196,9 @@ const styles = {
   dueDate: {
     fontSize: '0.78rem',
     fontWeight: '500',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 5,
   },
   createdAt: {
     fontSize: '0.75rem',
