@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { usePremium } from '../hooks/usePremium';
+import { CrownIcon, AlertIcon } from '../components/icons';
 
 export default function KhaltiCallback() {
   const [searchParams] = useSearchParams();
@@ -38,15 +39,15 @@ export default function KhaltiCallback() {
         {state === 'verifying' && (
           <>
             <div className="spinner" style={{ margin: '0 auto 24px' }} />
-            <h2 style={styles.title}>Verifying your payment...</h2>
+            <h2 style={styles.title}>Verifying your payment</h2>
             <p style={styles.sub}>Please wait, do not close this page.</p>
           </>
         )}
 
         {state === 'success' && (
           <>
-            <div style={styles.successIcon}>🎉</div>
-            <h2 style={styles.title}>Premium Activated!</h2>
+            <div style={styles.successIcon}><CrownIcon /></div>
+            <h2 style={styles.title}>Premium activated</h2>
             <p style={styles.sub}>
               Your payment was successful. A receipt has been sent to your email.
             </p>
@@ -58,8 +59,8 @@ export default function KhaltiCallback() {
 
         {state === 'failed' && (
           <>
-            <div style={styles.failIcon}>⚠️</div>
-            <h2 style={{ ...styles.title, color: 'var(--red)' }}>Payment Failed</h2>
+            <div style={styles.failIcon}><AlertIcon /></div>
+            <h2 style={{ ...styles.title, color: 'var(--red)' }}>Payment failed</h2>
             <p style={styles.sub}>
               We couldn't verify your payment. If money was deducted, please contact support.
             </p>
@@ -90,10 +91,9 @@ const styles = {
     textAlign: 'center',
     maxWidth: 420,
     width: '100%',
-    boxShadow: 'var(--shadow)',
   },
   title: { fontSize: '1.5rem', fontWeight: '700', marginBottom: 12 },
   sub: { color: 'var(--text-muted)', lineHeight: 1.6 },
-  successIcon: { fontSize: '4rem', marginBottom: 20, filter: 'drop-shadow(0 0 20px rgba(34,197,94,0.4))' },
-  failIcon: { fontSize: '4rem', marginBottom: 20 },
+  successIcon: { fontSize: '3rem', marginBottom: 20, color: 'var(--gold)', display: 'flex', justifyContent: 'center' },
+  failIcon: { fontSize: '3rem', marginBottom: 20, color: 'var(--red)', display: 'flex', justifyContent: 'center' },
 };
