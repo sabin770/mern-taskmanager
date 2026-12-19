@@ -1,3 +1,5 @@
+import { SearchIcon } from './icons';
+
 export default function Filters({ filters, onChange, onClearCompleted }) {
   const statusOptions = [
     { value: 'all', label: 'All' },
@@ -7,24 +9,26 @@ export default function Filters({ filters, onChange, onClearCompleted }) {
   ];
 
   const priorityOptions = [
-    { value: 'all', label: 'Any Priority' },
-    { value: 'high', label: '🔴 High' },
-    { value: 'medium', label: '🟡 Medium' },
-    { value: 'low', label: '🟢 Low' },
+    { value: 'all', label: 'Any priority' },
+    { value: 'high', label: 'High priority' },
+    { value: 'medium', label: 'Medium priority' },
+    { value: 'low', label: 'Low priority' },
   ];
 
   const sortOptions = [
-    { value: '-createdAt', label: 'Newest First' },
-    { value: 'createdAt', label: 'Oldest First' },
-    { value: 'dueDate', label: 'Due Date' },
+    { value: '-createdAt', label: 'Newest first' },
+    { value: 'createdAt', label: 'Oldest first' },
+    { value: 'dueDate', label: 'Due date' },
     { value: '-priority', label: 'Priority' },
   ];
 
+  const activeIndex = statusOptions.findIndex((o) => o.value === filters.status);
+
   return (
     <div style={styles.wrapper}>
-      {/* Search */}
-      <div style={styles.searchWrapper}>
-        <span style={styles.searchIcon}>🔍</span>
+      {/* Search — expands on focus instead of a static fixed-width box */}
+      <div className="search-expand" style={styles.searchWrapper}>
+        <span style={styles.searchIcon}><SearchIcon /></span>
         <input
           type="text"
           placeholder="Search tasks..."
@@ -35,16 +39,23 @@ export default function Filters({ filters, onChange, onClearCompleted }) {
       </div>
 
       <div style={styles.controls}>
-        {/* Status tabs */}
-        <div style={styles.tabs}>
+        {/* Status tabs — pill glides between them instead of a hard swap */}
+        <div
+          className="tab-pill-track"
+          style={{ gridTemplateColumns: `repeat(${statusOptions.length}, 1fr)` }}
+        >
+          <div
+            className="tab-pill-indicator"
+            style={{
+              width: `calc(${100 / statusOptions.length}% - 4px)`,
+              transform: `translateX(${activeIndex * 100}%)`,
+            }}
+          />
           {statusOptions.map(({ value, label }) => (
             <button
               key={value}
               onClick={() => onChange({ status: value })}
-              style={{
-                ...styles.tab,
-                ...(filters.status === value ? styles.tabActive : {}),
-              }}
+              className={`tab-pill-btn${filters.status === value ? ' active' : ''}`}
             >
               {label}
             </button>
@@ -73,7 +84,7 @@ export default function Filters({ filters, onChange, onClearCompleted }) {
           </select>
 
           <button className="btn btn-danger" onClick={onClearCompleted} style={{ padding: '8px 14px', fontSize: '0.82rem' }}>
-            Clear Completed
+            Clear completed
           </button>
         </div>
       </div>
@@ -95,8 +106,10 @@ const styles = {
     left: '14px',
     top: '50%',
     transform: 'translateY(-50%)',
-    fontSize: '0.9rem',
+    fontSize: '0.95rem',
+    color: 'var(--text-muted)',
     pointerEvents: 'none',
+    display: 'flex',
   },
   searchInput: {
     width: '100%',
@@ -115,28 +128,6 @@ const styles = {
     justifyContent: 'space-between',
     gap: '12px',
     flexWrap: 'wrap',
-  },
-  tabs: {
-    display: 'flex',
-    gap: '4px',
-    background: 'var(--surface)',
-    border: '1px solid var(--border)',
-    borderRadius: 'var(--radius)',
-    padding: '4px',
-  },
-  tab: {
-    background: 'none',
-    color: 'var(--text-muted)',
-    padding: '6px 14px',
-    borderRadius: '8px',
-    fontSize: '0.85rem',
-    fontWeight: '500',
-    transition: 'all 0.15s',
-    cursor: 'pointer',
-  },
-  tabActive: {
-    background: 'var(--accent)',
-    color: '#fff',
   },
   selects: {
     display: 'flex',
