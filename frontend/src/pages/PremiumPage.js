@@ -45,11 +45,11 @@ export default function PremiumPage() {
   return (
     <div style={styles.page}>
       {/* Header */}
-      <div style={styles.header}>
+      <div className="premium-header" style={styles.header}>
         <button onClick={() => navigate('/')} style={styles.backBtn}><BackIcon /> Back to dashboard</button>
         <div style={styles.headerContent}>
           <div style={styles.crownBadge}><CrownIcon /></div>
-          <h1 style={styles.title}>TaskFlow Premium</h1>
+          <h1 className="premium-title" style={styles.title}>TaskFlow Premium</h1>
           <p style={styles.subtitle}>Get email reminders and never miss a deadline again</p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function PremiumPage() {
         {!status?.isPremium && (
           <>
             <h2 style={styles.sectionTitle}>Choose your plan</h2>
-            <div style={styles.plans}>
+            <div className="plans-grid" style={styles.plans}>
               {plans.map((plan) => (
                 <div
                   key={plan.id}
