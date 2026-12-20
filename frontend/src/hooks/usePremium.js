@@ -36,7 +36,11 @@ export const usePremium = () => {
   const initiatePurchase = async (plan) => {
     try {
       const { data } = await api.post('/payment/initiate', { plan });
-      // Redirect to Khalti
+      if (!data?.paymentUrl) {
+        toast.error('Payment was initiated but no redirect link was returned. Please try again.');
+        console.error('payment/initiate response missing paymentUrl:', data);
+        return;
+      }
       window.location.href = data.paymentUrl;
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to initiate payment');
@@ -46,7 +50,7 @@ export const usePremium = () => {
   const verifyPayment = async (pidx) => {
     try {
       const { data } = await api.post('/payment/verify', { pidx });
-      toast.success('🎉 Premium activated! Receipt sent to your email.');
+      toast.success('Premium activated! Receipt sent to your email.');
       setStatus({ ...status, isPremium: true, premiumExpiry: data.premiumExpiry });
       return data;
     } catch (err) {
