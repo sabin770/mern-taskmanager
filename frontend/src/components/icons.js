@@ -158,6 +158,15 @@ export function BackIcon(props) {
   );
 }
 
+export function LogoutIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M9 4H6a2 2 0 00-2 2v12a2 2 0 002 2h3" />
+      <path d="M15 16l4-4-4-4M19 12H9" />
+    </svg>
+  );
+}
+
 export function SparkIcon(props) {
   return (
     <svg {...base} {...props}>
