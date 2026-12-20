@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { MarkIcon, PlusIcon, CrownIcon } from './icons';
+import { MarkIcon, PlusIcon, CrownIcon, LogoutIcon } from './icons';
 import useMagnetic from '../hooks/useMagnetic';
 
 export default function Navbar({ onNewTask }) {
@@ -16,15 +16,15 @@ export default function Navbar({ onNewTask }) {
     .slice(0, 2);
 
   return (
-    <nav style={styles.nav}>
+    <nav className="navbar" style={styles.nav}>
       <div style={styles.logo}>
         <div style={styles.logoIcon}><MarkIcon /></div>
         <span style={styles.logoText}>TaskFlow</span>
       </div>
 
-      <div style={styles.right}>
+      <div className="navbar-right" style={styles.right}>
         <button className="btn" onClick={() => navigate('/premium')} style={styles.premiumBtn}>
-          <CrownIcon /> Premium
+          <CrownIcon /> <span className="navbar-btn-label">Premium</span>
         </button>
 
         <button
@@ -36,15 +36,17 @@ export default function Navbar({ onNewTask }) {
           style={styles.newBtn}
         >
           <PlusIcon />
-          New Task
+          <span className="navbar-btn-label">New Task</span>
         </button>
 
         <div style={styles.userMenu}>
           <div style={styles.avatar}>{initials}</div>
-          <div style={styles.userInfo}>
+          <div className="navbar-user-info" style={styles.userInfo}>
             <span style={styles.userName}>{user?.name}</span>
-            <button onClick={logout} style={styles.logoutBtn}>Sign out</button>
           </div>
+          <button onClick={logout} style={styles.logoutIconBtn} aria-label="Sign out" title="Sign out">
+            <LogoutIcon />
+          </button>
         </div>
       </div>
     </nav>
@@ -129,12 +131,14 @@ const styles = {
     fontWeight: '600',
     lineHeight: 1.2,
   },
-  logoutBtn: {
+  logoutIconBtn: {
     background: 'none',
     color: 'var(--text-muted)',
-    fontSize: '0.75rem',
-    padding: 0,
-    cursor: 'pointer',
-    textAlign: 'left',
+    fontSize: '1.05rem',
+    padding: '6px',
+    borderRadius: '6px',
+    display: 'flex',
+    transition: 'background 0.15s, color 0.15s',
+    flexShrink: 0,
   },
 };
