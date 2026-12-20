@@ -11,7 +11,7 @@ export default function StatsBar({ stats }) {
 
   return (
     <div style={styles.wrapper}>
-      <div style={styles.cards}>
+      <div className="stats-grid" style={styles.cards}>
         {items.map(({ label, value, color }) => (
           <div key={label} style={styles.statCard}>
             <span style={{ ...styles.statValue, color }}>{value}</span>
