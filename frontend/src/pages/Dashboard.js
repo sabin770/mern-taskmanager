@@ -55,11 +55,11 @@ export default function Dashboard() {
     <div style={styles.page}>
       <Navbar onNewTask={handleNewTask} />
 
-      <main style={styles.main}>
+      <main className="dashboard-main" style={styles.main}>
         {/* Page header */}
         <div style={styles.pageHeader}>
           <div>
-            <h1 style={styles.pageTitle}>My tasks</h1>
+            <h1 className="page-title" style={styles.pageTitle}>My tasks</h1>
             <p style={styles.pageSubtitle}>Track, manage, and conquer your work</p>
           </div>
         </div>
