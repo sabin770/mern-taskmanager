@@ -206,6 +206,20 @@ input, textarea, select {
 }
 .search-expand:focus-within { width: 100%; }
 
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .navbar { padding: 0 14px !important; }
+  .navbar-right { gap: 8px !important; }
+  .navbar-btn-label { display: none !important; }
+  .navbar-user-info { display: none !important; }
+  .page-title { font-size: 1.5rem !important; }
+  .dashboard-main { padding: 20px 14px !important; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .plans-grid { grid-template-columns: 1fr !important; }
+  .premium-header { padding: 18px 16px 28px !important; }
+  .premium-title { font-size: 1.7rem !important; }
+}
+
 /* ---- Button-to-progress (indeterminate sweep while awaiting response) ---- */
 .btn-progress { position: relative; overflow: hidden; }
 .btn-progress::after {
