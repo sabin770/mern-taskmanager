@@ -10,9 +10,9 @@ const send = async ({ to, subject, html }) => {
       subject,
       html,
     });
-    console.log(`✅ Email sent to ${to}`);
+    console.log(`Email sent to ${to}`);
   } catch (error) {
-    console.error(`❌ Email send failed to ${to}:`, error.message);
+    console.error(`Email send failed to ${to}:`, error.message);
     throw error;
   }
 };
@@ -26,38 +26,44 @@ const wrap = (content) => `
   <meta name="viewport" content="width=device-width"/>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0d0f14; color: #e8eaf0; }
-    .container { max-width: 580px; margin: 40px auto; background: #161920; border: 1px solid #2a2f45; border-radius: 16px; overflow: hidden; }
-    .header { background: linear-gradient(135deg, #6c63ff, #8b85ff); padding: 32px; text-align: center; }
-    .logo { font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #121311; color: #ece9e2; }
+    .container { max-width: 580px; margin: 40px auto; background: #1a1b18; border: 1px solid #35362f; border-radius: 12px; overflow: hidden; }
+    .header { background: #2f8f7f; padding: 28px 32px; display: flex; align-items: center; }
+    .mark { display: inline-block; width: 32px; height: 32px; background: rgba(255,255,255,0.18); border-radius: 7px; text-align: center; line-height: 32px; font-weight: 800; font-size: 13px; color: #fff; vertical-align: middle; margin-right: 10px; }
+    .logo { font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.3px; vertical-align: middle; }
     .body { padding: 32px; }
-    h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
-    p { color: #9ca3af; line-height: 1.6; margin-bottom: 16px; font-size: 15px; }
-    .highlight { color: #e8eaf0; }
-    .btn { display: inline-block; background: #6c63ff; color: #fff !important; padding: 14px 28px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: 15px; margin: 8px 0; }
-    .card { background: #1e2130; border: 1px solid #2a2f45; border-radius: 12px; padding: 20px; margin: 20px 0; }
-    .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #2a2f45; font-size: 14px; }
+    h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+    h3 { font-size: 14px; font-weight: 700; margin: 20px 0 8px; letter-spacing: 0.01em; }
+    p { color: #918d80; line-height: 1.6; margin-bottom: 16px; font-size: 15px; }
+    .highlight { color: #ece9e2; }
+    .btn { display: inline-block; background: #2f8f7f; color: #fff !important; padding: 13px 26px; border-radius: 7px; text-decoration: none; font-weight: 600; font-size: 15px; margin: 8px 0; }
+    .card { background: #232420; border: 1px solid #35362f; border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
+    .row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #35362f; font-size: 14px; }
     .row:last-child { border-bottom: none; }
-    .row .label { color: #7c82a0; }
-    .row .value { color: #e8eaf0; font-weight: 600; }
-    .badge { display: inline-block; background: rgba(108,99,255,0.2); color: #8b85ff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
-    .task-item { background: #1e2130; border: 1px solid #2a2f45; border-radius: 10px; padding: 14px 16px; margin: 8px 0; }
-    .task-title { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
-    .task-meta { font-size: 12px; color: #7c82a0; }
-    .urgent { border-left: 3px solid #ef4444; }
-    .warning { border-left: 3px solid #f59e0b; }
-    .footer { padding: 24px 32px; border-top: 1px solid #2a2f45; text-align: center; }
-    .footer p { font-size: 12px; color: #4b5563; margin: 0; }
+    .row .label { color: #918d80; }
+    .row .value { color: #ece9e2; font-weight: 600; text-align: right; }
+    .badge { display: inline-block; background: rgba(47,143,127,0.18); color: #49a797; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .status-active { color: #4c9a6a; font-weight: 600; }
+    .task-item { background: #232420; border: 1px solid #35362f; border-left: 3px solid #35362f; border-radius: 8px; padding: 13px 16px; margin: 8px 0; }
+    .task-item.urgent { border-left-color: #c5543f; }
+    .task-item.warning { border-left-color: #c2962f; }
+    .task-title { font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+    .task-meta { font-size: 12px; color: #918d80; }
+    .priority-high { color: #c5543f; font-weight: 600; }
+    .priority-medium { color: #c2962f; font-weight: 600; }
+    .priority-low { color: #4c9a6a; font-weight: 600; }
+    .footer { padding: 22px 32px; border-top: 1px solid #35362f; text-align: center; }
+    .footer p { font-size: 12px; color: #918d80; margin: 0; line-height: 1.6; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div class="logo">✦ TaskFlow</div>
+      <span class="mark">TF</span><span class="logo">TaskFlow</span>
     </div>
     <div class="body">${content}</div>
     <div class="footer">
-      <p>© ${new Date().getFullYear()} TaskFlow · You're receiving this because you have an account with us.</p>
+      <p>© ${new Date().getFullYear()} TaskFlow. You're receiving this because you have an account with us.</p>
     </div>
   </div>
 </body>
@@ -71,7 +77,7 @@ const sendPurchaseReceipt = async ({ user, payment }) => {
     : new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
 
   const html = wrap(`
-    <h2>🎉 Welcome to Premium, ${user.name}!</h2>
+    <h2>Welcome to Premium, ${user.name}</h2>
     <p>Your payment was successful. Here's your receipt:</p>
     <div class="card">
       <div class="row"><span class="label">Plan</span><span class="value">${planLabel} <span class="badge">Premium</span></span></div>
@@ -81,16 +87,16 @@ const sendPurchaseReceipt = async ({ user, payment }) => {
       <div class="row"><span class="label">Date</span><span class="value">${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span></div>
       <div class="row"><span class="label">Valid Until</span><span class="value">${expiry.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span></div>
     </div>
-    <h2 style="margin-top:24px">✨ What you unlocked</h2>
+    <h2 style="margin-top:24px">What you unlocked</h2>
     <div class="card">
-      <div class="row"><span class="label">📧 Email Reminders</span><span class="value" style="color:#22c55e">✓ Active</span></div>
-      <div class="row"><span class="label">⏰ Due Date Alerts</span><span class="value" style="color:#22c55e">✓ Active</span></div>
-      <div class="row"><span class="label">📊 Priority Notifications</span><span class="value" style="color:#22c55e">✓ Active</span></div>
+      <div class="row"><span class="label">Email Reminders</span><span class="value status-active">Active</span></div>
+      <div class="row"><span class="label">Due Date Alerts</span><span class="value status-active">Active</span></div>
+      <div class="row"><span class="label">Priority Notifications</span><span class="value status-active">Active</span></div>
     </div>
-    <a href="${process.env.CLIENT_URL}" class="btn">Go to Dashboard →</a>
+    <a href="${process.env.CLIENT_URL}" class="btn">Go to Dashboard</a>
   `);
 
-  await send({ to: user.email, subject: '🎉 TaskFlow Premium — Payment Receipt', html });
+  await send({ to: user.email, subject: 'TaskFlow Premium: Payment Receipt', html });
 };
 
 // ── Email: Task Due Reminder ──────────────────────────────────────────────────
@@ -101,32 +107,31 @@ const sendTaskReminder = async ({ user, tasks }) => {
   const renderTask = (task) => {
     const isOverdue = new Date(task.dueDate) < new Date();
     const dueStr = new Date(task.dueDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    const priorityEmoji = { high: '🔴', medium: '🟡', low: '🟢' }[task.priority];
     return `
       <div class="task-item ${isOverdue ? 'urgent' : 'warning'}">
-        <div class="task-title">${priorityEmoji} ${task.title}</div>
-        <div class="task-meta">Due: ${dueStr} · Priority: ${task.priority} · Status: ${task.status}</div>
+        <div class="task-title">${task.title}</div>
+        <div class="task-meta">Due ${dueStr} &nbsp; <span class="priority-${task.priority}">${task.priority} priority</span> &nbsp; ${task.status}</div>
       </div>`;
   };
 
   const html = wrap(`
-    <h2>⏰ Task Reminder</h2>
+    <h2>Task reminder</h2>
     <p>Hi <span class="highlight">${user.name}</span>, here's a heads-up on your pending tasks:</p>
     ${overdueList.length > 0 ? `
-      <h3 style="color:#ef4444;margin:20px 0 8px;font-size:16px">🚨 Overdue (${overdueList.length})</h3>
+      <h3 style="color:#c5543f">Overdue (${overdueList.length})</h3>
       ${overdueList.map(renderTask).join('')}
     ` : ''}
     ${dueSoonList.length > 0 ? `
-      <h3 style="color:#f59e0b;margin:20px 0 8px;font-size:16px">⚠️ Due Soon (${dueSoonList.length})</h3>
+      <h3 style="color:#c2962f">Due soon (${dueSoonList.length})</h3>
       ${dueSoonList.map(renderTask).join('')}
     ` : ''}
-    <a href="${process.env.CLIENT_URL}" class="btn" style="margin-top:24px">View All Tasks →</a>
+    <a href="${process.env.CLIENT_URL}" class="btn" style="margin-top:24px">View all tasks</a>
     <p style="margin-top:16px;font-size:13px">You're receiving this because you have TaskFlow Premium.</p>
   `);
 
   await send({
     to: user.email,
-    subject: `⏰ You have ${tasks.length} task${tasks.length > 1 ? 's' : ''} that need attention`,
+    subject: `You have ${tasks.length} task${tasks.length > 1 ? 's' : ''} that need attention`,
     html,
   });
 };
@@ -134,17 +139,17 @@ const sendTaskReminder = async ({ user, tasks }) => {
 // ── Email: Welcome ────────────────────────────────────────────────────────────
 const sendWelcomeEmail = async ({ user }) => {
   const html = wrap(`
-    <h2>Welcome to TaskFlow, ${user.name}! 👋</h2>
+    <h2>Welcome to TaskFlow, ${user.name}</h2>
     <p>Your account has been created. Start organizing your tasks and boost your productivity.</p>
     <div class="card">
       <div class="row"><span class="label">Account</span><span class="value">${user.email}</span></div>
       <div class="row"><span class="label">Plan</span><span class="value">Free</span></div>
     </div>
-    <p>Upgrade to <strong style="color:#8b85ff">Premium</strong> to unlock email reminders and due-date notifications.</p>
-    <a href="${process.env.CLIENT_URL}" class="btn">Get Started →</a>
+    <p>Upgrade to <strong style="color:#49a797">Premium</strong> to unlock email reminders and due-date notifications.</p>
+    <a href="${process.env.CLIENT_URL}" class="btn">Get started</a>
   `);
 
-  await send({ to: user.email, subject: '👋 Welcome to TaskFlow!', html });
+  await send({ to: user.email, subject: 'Welcome to TaskFlow', html });
 };
 
 module.exports = { sendPurchaseReceipt, sendTaskReminder, sendWelcomeEmail };
