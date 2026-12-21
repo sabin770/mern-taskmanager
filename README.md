@@ -36,14 +36,14 @@ A production-ready task management application built with the MERN stack (MongoD
 | Service | Platform | Purpose |
 |---------|----------|---------|
 | Frontend | **Vercel** | React app hosting, free forever |
-| Backend | **Railway** | Node/Express API, free tier |
+| Backend | **Render** | Node/Express API, free tier |
 | Database | **MongoDB Atlas** | Cloud database, 512MB free |
 | Email | **Resend** | Transactional emails, 100/day free |
 
 ### Live URLs
 ```
 Frontend:  https://taskmanagernp-ashen.vercel.app
-Backend:   https://practical-appreciation-production.up.railway.app
+Backend:   https://your-service-name.onrender.com
 ```
 
 ---
@@ -195,7 +195,7 @@ npm run dev
 
 ### 4. Test Khalti Payment
 ```
-Mobile: 9800000000
+Mobile: 9800000005
 MPIN:   1111
 OTP:    987654
 ```
@@ -210,11 +210,12 @@ OTP:    987654
 3. Go to **Network Access** → Add `0.0.0.0/0`
 4. Copy the connection string
 
-### Backend — Railway (Free)
-1. Go to [railway.app](https://railway.app) → sign up with GitHub
-2. New Project → Deploy from GitHub → select repo
+### Backend — Render (Free)
+1. Go to [render.com](https://render.com) → sign up with GitHub
+2. New → Web Service → select repo
 3. Set **Root Directory** to `backend`
-4. Add environment variables in **Variables** tab:
+4. Set **Build Command** to `npm install` and **Start Command** to `npm start`
+5. Add environment variables in the **Environment** tab:
 ```
 NODE_ENV=production
 PORT=8080
@@ -227,7 +228,7 @@ KHALTI_AFTER_PAYMENT_URL=https://your-vercel-url.vercel.app/khalti-payment
 RESEND_API_KEY=your_resend_key
 CLIENT_URL=https://your-vercel-url.vercel.app
 ```
-5. Deploy — Railway auto-detects Node.js
+6. Deploy — Render auto-detects Node.js and redeploys automatically on every push to `main`
 
 ### Frontend — Vercel (Free)
 1. Go to [vercel.com](https://vercel.com) → sign up with GitHub
@@ -235,14 +236,14 @@ CLIENT_URL=https://your-vercel-url.vercel.app
 3. Set **Root Directory** to `frontend`
 4. Add environment variable:
 ```
-REACT_APP_API_URL=https://your-railway-url.railway.app/api
+REACT_APP_API_URL=https:http://0.0.0.0:8080/api
 ```
 5. Deploy
 
 ### Email — Resend (Free, 100 emails/day)
 1. Go to [resend.com](https://resend.com) → sign up free
 2. Create API Key
-3. Add `RESEND_API_KEY` to Railway variables
+3. Add `RESEND_API_KEY` to Render variables
 4. Emails send from `onboarding@resend.dev` on free plan
 
 ---
@@ -309,7 +310,7 @@ MongoDB updated: isPremium = true
     ↓
 Receipt email sent via Resend
     ↓
-User sees Premium badge //cloudinary 
+User sees Premium badge
 ```
 
 ---
@@ -325,7 +326,7 @@ Three automated emails:
 | Reminder | Daily cron 8:00 AM | Overdue tasks + due-soon tasks list |
 
 > **Why Resend instead of Gmail SMTP?**
-> Railway and most cloud platforms block outbound SMTP ports (587/465) to prevent spam. Resend uses HTTPS port 443 which is never blocked, making it reliable in production.
+> Render and most cloud platforms restrict outbound SMTP ports (587/465) to prevent spam. Resend uses HTTPS port 443 which is never blocked, making it reliable in production.
 
 ---
 
@@ -346,7 +347,7 @@ Three automated emails:
 | Notifications | react-hot-toast |
 | Dates | date-fns |
 | Hosting (Frontend) | Vercel |
-| Hosting (Backend) | Railway |
+| Hosting (Backend) | Render |
 | Database (Cloud) | MongoDB Atlas |
 
 ---
@@ -357,8 +358,8 @@ Three automated emails:
 |---------|-------|----------|
 | IPv6 DNS error | Node.js resolves localhost to ::1 | Use `127.0.0.1` directly |
 | Atlas SRV DNS block | ISP blocks SRV lookups | Use direct connection string or local MongoDB |
-| Email timeout in production | Railway blocks SMTP ports | Switched to Resend (HTTPS) |
-| CORS error on Vercel | Wrong CLIENT_URL in Railway | Allow all `*.vercel.app` in CORS config |
+| Email timeout in production | Render restricts SMTP ports | Switched to Resend (HTTPS) |
+| CORS error on Vercel | Wrong CLIENT_URL in Render | Allow all `*.vercel.app` in CORS config |
 | dotenv not loading | Loaded after require() calls | Move `dotenv.config()` to first line |
 
 ---
@@ -380,9 +381,7 @@ MIT
 
 - [Khalti](https://khalti.com) — Nepal's leading payment gateway
 - [Resend](https://resend.com) — Modern email API
-- [Railway](https://railway.app) — Simple cloud deployments //Expired
-- [Render](https://render.com/) — Backend hosting
+- [Render](https://render.com) — Backend hosting
 - [Vercel](https://vercel.com) — Frontend hosting
 - [MongoDB Atlas](https://cloud.mongodb.com) — Cloud database
-
 - All open-source contributors
