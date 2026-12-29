@@ -1,9 +1,24 @@
 const express = require('express');
+const multer = require('multer');
+const streamifier = require('streamifier');
 const { body, validationResult } = require('express-validator');
 const User = require('../models/User');
 const { protect } = require('../middleware/auth');
+const cloudinary = require('../config/cloudinary');
 
 const router = express.Router();
+
+// Accept one image file in memory (not written to disk), capped at 5MB
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (!file.mimetype.startsWith('image/')) {
+      return cb(new Error('Only image files are allowed'));
+    }
+    cb(null, true);
+  },
+});
 
 // Helper to send validation errors
 const validate = (req, res) => {
@@ -13,6 +28,34 @@ const validate = (req, res) => {
   }
   return null;
 };
+
+// Shape the fields we ever send back about a user
+const publicUser = (user) => ({
+  _id: user._id,
+  name: user.name,
+  email: user.email,
+  avatarUrl: user.avatarUrl || null,
+  createdAt: user.createdAt,
+});
+
+// Upload a buffer to Cloudinary via a stream (no temp file on disk)
+const uploadBufferToCloudinary = (buffer, userId) =>
+  new Promise((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder: 'taskflow/avatars',
+        public_id: `user-${userId}`,
+        overwrite: true,
+        resource_type: 'image',
+        transformation: [{ width: 300, height: 300, crop: 'fill', gravity: 'face' }],
+      },
+      (error, result) => {
+        if (error) return reject(error);
+        resolve(result);
+      }
+    );
+    streamifier.createReadStream(buffer).pipe(stream);
+  });
 
 // @route  POST /api/auth/register
 // @desc   Register a new user
@@ -41,16 +84,7 @@ router.post(
       const user = await User.create({ name, email, password });
       const token = user.generateToken();
 
-      res.status(201).json({
-        success: true,
-        token,
-        user: {
-          _id: user._id,
-          name: user.name,
-          email: user.email,
-          createdAt: user.createdAt,
-        },
-      });
+      res.status(201).json({ success: true, token, user: publicUser(user) });
     } catch (error) {
       next(error);
     }
@@ -85,16 +119,7 @@ router.post(
 
       const token = user.generateToken();
 
-      res.json({
-        success: true,
-        token,
-        user: {
-          _id: user._id,
-          name: user.name,
-          email: user.email,
-          createdAt: user.createdAt,
-        },
-      });
+      res.json({ success: true, token, user: publicUser(user) });
     } catch (error) {
       next(error);
     }
@@ -105,15 +130,7 @@ router.post(
 // @desc   Get current logged-in user
 // @access Private
 router.get('/me', protect, async (req, res) => {
-  res.json({
-    success: true,
-    user: {
-      _id: req.user._id,
-      name: req.user.name,
-      email: req.user.email,
-      createdAt: req.user.createdAt,
-    },
-  });
+  res.json({ success: true, user: publicUser(req.user) });
 });
 
 // @route  PUT /api/auth/profile
@@ -127,10 +144,39 @@ router.put('/profile', protect, async (req, res, next) => {
       { name },
       { new: true, runValidators: true }
     );
-    res.json({ success: true, user: { _id: user._id, name: user.name, email: user.email } });
+    res.json({ success: true, user: publicUser(user) });
   } catch (error) {
     next(error);
   }
+});
+
+// @route  POST /api/auth/avatar
+// @desc   Upload/replace profile picture
+// @access Private
+router.post('/avatar', protect, (req, res, next) => {
+  upload.single('avatar')(req, res, async (err) => {
+    if (err) {
+      // multer errors (wrong type, too large) land here, not in the outer catch
+      return res.status(400).json({ success: false, message: err.message });
+    }
+    if (!req.file) {
+      return res.status(400).json({ success: false, message: 'No image file was provided' });
+    }
+
+    try {
+      const result = await uploadBufferToCloudinary(req.file.buffer, req.user._id);
+
+      const user = await User.findByIdAndUpdate(
+        req.user._id,
+        { avatarUrl: result.secure_url, avatarPublicId: result.public_id },
+        { new: true }
+      );
+
+      res.json({ success: true, user: publicUser(user) });
+    } catch (error) {
+      next(error);
+    }
+  });
 });
 
 module.exports = router;
