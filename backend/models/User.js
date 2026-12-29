@@ -23,6 +23,16 @@ const UserSchema = new mongoose.Schema(
       minlength: [6, 'Password must be at least 6 characters'],
       select: false,
     },
+    avatarUrl: {
+      type: String,
+      default: null,
+    },
+    avatarPublicId: {
+      // Cloudinary's own id for the uploaded image, needed to replace/delete it later
+      type: String,
+      default: null,
+      select: false,
+    },
 
     // ── Premium ──────────────────────────────────────────────
     isPremium: {
