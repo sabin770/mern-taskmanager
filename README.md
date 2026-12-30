@@ -53,7 +53,7 @@ Backend: https://your-service-name.onrender.com
 
 
 ##  Project Structure
-
+---
 mern-taskmanager/
 ├── backend/
 │ ├── config/
@@ -120,7 +120,7 @@ mern-taskmanager/
 ├── screenshots/
 ├── package.json
 └── README.md
-
+---
 
 
 
