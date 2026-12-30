@@ -283,7 +283,7 @@ REACT_APP_API_URL=https://your-render-url.onrender.com/api
 
 ---
 
-## 📡 API Reference
+##  API Reference
 
 ### Auth
 | Method | Endpoint | Description | Auth |
@@ -428,4 +428,4 @@ MIT
 - [Vercel](https://vercel.com) — Frontend hosting
 - [MongoDB Atlas](https://cloud.mongodb.com) — Cloud database
 - All open-source contributors
-```
+
