@@ -48,8 +48,17 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  // Merge partial updates (e.g. a new avatarUrl) into the current user, in context + storage
+  const updateUser = (partial) => {
+    setUser((prev) => {
+      const next = { ...prev, ...partial };
+      localStorage.setItem('user', JSON.stringify(next));
+      return next;
+    });
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
