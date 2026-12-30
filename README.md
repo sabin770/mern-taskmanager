@@ -1,4 +1,4 @@
-#  TaskFlow — Full-Stack MERN Task Manager
+# ✅ TaskFlow — Full-Stack MERN Task Manager
 
 **Live Demo:** https://taskmanagernp-ashen.vercel.app
 
@@ -6,7 +6,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-##  Screenshots
+## 📸 Screenshots
 
 ### Auth Page
 ![](screenshots/login.png)
@@ -34,7 +34,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-##  Deployment Stack
+## 🚀 Deployment Stack
 
 | Service | Platform | Purpose |
 |---------|----------|---------|
@@ -46,85 +46,85 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ### Live URLs
 
-Frontend: https://taskmanagernp-ashen.vercel.app
-Backend: https://your-service-name.onrender.com
+- Frontend: https://taskmanagernp-ashen.vercel.app
+- Backend: https://your-service-name.onrender.com
 
-
-
-
-##  Project Structure
 ---
+
+## 📁 Project Structure
+
+```
 mern-taskmanager/
 ├── backend/
-│ ├── config/
-│ │ ├── db.js # MongoDB connection
-│ │ └── cloudinary.js # Cloudinary SDK configuration
-│ ├── middleware/
-│ │ ├── auth.js # JWT authentication middleware
-│ │ └── errorHandler.js # Global error handler
-│ ├── models/
-│ │ ├── User.js # User schema (bcrypt + JWT + avatar)
-│ │ ├── Task.js # Task schema
-│ │ └── Payment.js # Payment transaction history
-│ ├── routes/
-│ │ ├── auth.js # Register, Login, Profile, Avatar upload
-│ │ ├── tasks.js # Full CRUD for tasks
-│ │ └── payment.js # Khalti payment routes
-│ ├── services/
-│ │ ├── emailService.js # Resend email notifications
-│ │ ├── khaltiService.js # Khalti API integration + mock mode
-│ │ └── reminderCron.js # Automated task reminder cron
-│ ├── .env.example
-│ ├── .gitignore
-│ ├── package.json
-│ └── server.js # Express app entry point
+│   ├── config/
+│   │   ├── db.js                 # MongoDB connection
+│   │   └── cloudinary.js         # Cloudinary SDK configuration
+│   ├── middleware/
+│   │   ├── auth.js               # JWT authentication middleware
+│   │   └── errorHandler.js       # Global error handler
+│   ├── models/
+│   │   ├── User.js               # User schema (bcrypt + JWT + avatar)
+│   │   ├── Task.js               # Task schema
+│   │   └── Payment.js            # Payment transaction history
+│   ├── routes/
+│   │   ├── auth.js               # Register, Login, Profile, Avatar upload
+│   │   ├── tasks.js              # Full CRUD for tasks
+│   │   └── payment.js            # Khalti payment routes
+│   ├── services/
+│   │   ├── emailService.js       # Resend email notifications
+│   │   ├── khaltiService.js      # Khalti API integration + mock mode
+│   │   └── reminderCron.js       # Automated task reminder cron
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── package.json
+│   └── server.js                 # Express app entry point
 │
 ├── frontend/
-│ ├── public/
-│ │ └── index.html
-│ └── src/
-│ ├── components/
-│ │ ├── Navbar.js
-│ │ ├── StatsBar.js
-│ │ ├── Filters.js
-│ │ ├── TaskCard.js
-│ │ ├── TaskModal.js
-│ │ ├── PrivateRoute.js
-│ │ ├── PremiumBadge.js
-│ │ ├── Footer.js
-│ │ ├── Toggle.js
-│ │ ├── HoldButton.js
-│ │ ├── Skeleton.js
-│ │ └── icons.js # Custom SVG icon set
-│ ├── context/
-│ │ └── AuthContext.js
-│ ├── hooks/
-│ │ ├── useTasks.js
-│ │ ├── usePremium.js
-│ │ ├── useMagnetic.js # Magnetic button interaction
-│ │ └── useTilt.js # Pointer-tilt card interaction
-│ ├── pages/
-│ │ ├── AuthPage.js
-│ │ ├── Dashboard.js
-│ │ ├── ProfilePage.js # Profile + avatar upload
-│ │ ├── PremiumPage.js
-│ │ ├── KhaltiCallback.js
-│ │ ├── TermsPage.js
-│ │ └── PrivacyPage.js
-│ ├── utils/
-│ │ └── api.js
-│ ├── App.js
-│ ├── index.js
-│ └── index.css
+│   ├── public/
+│   │   └── index.html
+│   └── src/
+│       ├── components/
+│       │   ├── Navbar.js
+│       │   ├── StatsBar.js
+│       │   ├── Filters.js
+│       │   ├── TaskCard.js
+│       │   ├── TaskModal.js
+│       │   ├── PrivateRoute.js
+│       │   ├── PremiumBadge.js
+│       │   ├── Footer.js
+│       │   ├── Toggle.js
+│       │   ├── HoldButton.js
+│       │   ├── Skeleton.js
+│       │   └── icons.js          # Custom SVG icon set
+│       ├── context/
+│       │   └── AuthContext.js
+│       ├── hooks/
+│       │   ├── useTasks.js
+│       │   ├── usePremium.js
+│       │   ├── useMagnetic.js    # Magnetic button interaction
+│       │   └── useTilt.js        # Pointer-tilt card interaction
+│       ├── pages/
+│       │   ├── AuthPage.js
+│       │   ├── Dashboard.js
+│       │   ├── ProfilePage.js    # Profile + avatar upload
+│       │   ├── PremiumPage.js
+│       │   ├── KhaltiCallback.js
+│       │   ├── TermsPage.js
+│       │   └── PrivacyPage.js
+│       ├── utils/
+│       │   └── api.js
+│       ├── App.js
+│       ├── index.js
+│       └── index.css
 │
 ├── screenshots/
 ├── package.json
 └── README.md
+```
+
 ---
 
-
-
-##  Features
+## ✨ Features
 
 ### Backend
 - **JWT Authentication** — Register, login, protected routes
@@ -139,10 +139,10 @@ mern-taskmanager/
 - **Payment Tracking** — Full transaction history in MongoDB
 
 ### Premium Features
--  **Email Reminders** — Daily task deadline reminders at 8 AM
--  **Payment Receipt** — Themed HTML receipt via email
--  **Premium Badge** — Visible badge in navbar
--  **Notification Settings** — Control reminder frequency
+- 📧 **Email Reminders** — Daily task deadline reminders at 8 AM
+- 🧾 **Payment Receipt** — Themed HTML receipt via email
+- ⭐ **Premium Badge** — Visible badge in navbar
+- 🔔 **Notification Settings** — Control reminder frequency
 
 ### Frontend
 - Auth flow with JWT stored in localStorage
@@ -159,7 +159,7 @@ mern-taskmanager/
 
 ---
 
-##  Local Setup
+## 🛠️ Local Setup
 
 ### Prerequisites
 - Node.js v18+
@@ -218,6 +218,7 @@ CLIENT_URL=http://localhost:3000
 ```bash
 cd frontend
 ```
+
 Create `.env`:
 ```env
 REACT_APP_API_URL=http://localhost:5000/api
@@ -233,15 +234,15 @@ npm run dev
 ### 5. Test Khalti Payment
 Using Khalti's sandbox (`KHALTI_URL=https://dev.khalti.com/api/v2/` with a test secret key from your Khalti merchant dashboard → Keys):
 
-Khalti ID: 9800000000 – 9800000005
-MPIN: 1111
-OTP: 987654
+- Khalti ID: `9800000000` – `9800000005`
+- MPIN: `1111`
+- OTP: `987654`
 
 Or set `MOCK_PAYMENTS=true` to skip Khalti entirely and simulate a successful payment, useful while Khalti's sandbox is down or for quick local testing.
 
 ---
 
-##  Production Deployment
+## 🚀 Production Deployment
 
 ### Database — MongoDB Atlas (Free)
 1. Create account at [cloud.mongodb.com](https://cloud.mongodb.com)
@@ -263,7 +264,9 @@ Or set `MOCK_PAYMENTS=true` to skip Khalti entirely and simulate a successful pa
 3. Set **Root Directory** to `frontend`
 4. Add environment variable:
 
+```env
 REACT_APP_API_URL=https://your-render-url.onrender.com/api
+```
 
 5. Deploy
 
@@ -280,7 +283,7 @@ REACT_APP_API_URL=https://your-render-url.onrender.com/api
 
 ---
 
-##  API Reference
+## 📡 API Reference
 
 ### Auth
 | Method | Endpoint | Description | Auth |
@@ -314,16 +317,18 @@ REACT_APP_API_URL=https://your-render-url.onrender.com/api
 
 ### Query Parameters (GET /api/tasks)
 
+```
 ?status=todo|in-progress|completed
 ?priority=low|medium|high
 ?search=keyword
 ?sort=-createdAt|createdAt|dueDate|-priority
-
+```
 
 ---
 
-##  Payment Flow
+## 💳 Payment Flow
 
+```
 User clicks "Upgrade to Premium"
     ↓
 Choose Monthly (NPR 299) or Yearly (NPR 1999)
@@ -343,11 +348,11 @@ MongoDB updated: isPremium = true
 Receipt email sent via Resend
     ↓
 User sees Premium badge
-
+```
 
 ---
 
-##  Email System (Resend)
+## 📧 Email System (Resend)
 
 Three automated emails:
 
@@ -362,7 +367,7 @@ Three automated emails:
 
 ---
 
-##  Tech Stack
+## 🧰 Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -386,7 +391,7 @@ Three automated emails:
 
 ---
 
-##  Known Issues & Solutions
+## 🐛 Known Issues & Solutions
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
@@ -401,12 +406,12 @@ Three automated emails:
 
 ---
 
-##  License
+## 📄 License
 MIT
 
 ---
 
-##  Author
+## 👤 Author
 
 **Sabin Sapkota**
 - GitHub: [@sabin770](https://github.com/sabin770)
@@ -414,7 +419,7 @@ MIT
 
 ---
 
-##  Acknowledgments
+## 🙏 Acknowledgments
 
 - [Khalti](https://khalti.com) — Nepal's leading payment gateway
 - [Resend](https://resend.com) — Modern email API
@@ -423,3 +428,4 @@ MIT
 - [Vercel](https://vercel.com) — Frontend hosting
 - [MongoDB Atlas](https://cloud.mongodb.com) — Cloud database
 - All open-source contributors
+```
