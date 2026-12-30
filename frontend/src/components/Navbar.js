@@ -40,7 +40,18 @@ export default function Navbar({ onNewTask }) {
         </button>
 
         <div style={styles.userMenu}>
-          <div style={styles.avatar}>{initials}</div>
+          <button
+            onClick={() => navigate('/profile')}
+            style={styles.avatarBtn}
+            aria-label="Go to profile"
+            title="Profile"
+          >
+            {user?.avatarUrl ? (
+              <img src={user.avatarUrl} alt="" style={styles.avatarImg} />
+            ) : (
+              <div style={styles.avatar}>{initials}</div>
+            )}
+          </button>
           <div className="navbar-user-info" style={styles.userInfo}>
             <span style={styles.userName}>{user?.name}</span>
           </div>
@@ -109,6 +120,13 @@ const styles = {
     alignItems: 'center',
     gap: '10px',
   },
+  avatarBtn: {
+    background: 'none',
+    padding: 0,
+    borderRadius: '50%',
+    flexShrink: 0,
+    lineHeight: 0,
+  },
   avatar: {
     width: '36px',
     height: '36px',
@@ -121,6 +139,13 @@ const styles = {
     fontSize: '0.8rem',
     color: '#fff',
     flexShrink: 0,
+  },
+  avatarImg: {
+    width: '36px',
+    height: '36px',
+    borderRadius: '50%',
+    objectFit: 'cover',
+    display: 'block',
   },
   userInfo: {
     display: 'flex',
