@@ -8,6 +8,7 @@ import PremiumPage from './pages/PremiumPage';
 import KhaltiCallback from './pages/KhaltiCallback';
 import TermsPage from './pages/TermsPage';
 import PrivacyPage from './pages/PrivacyPage';
+import ProfilePage from './pages/ProfilePage';
 import './index.css';
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/khalti-payment" element={<PrivateRoute><KhaltiCallback /></PrivateRoute>} />
           <Route path="/premium" element={<PrivateRoute><PremiumPage /></PrivateRoute>} />
+          <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
           <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
