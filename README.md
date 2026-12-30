@@ -1,4 +1,4 @@
-# ✅ TaskFlow — Full-Stack MERN Task Manager
+#  TaskFlow — Full-Stack MERN Task Manager
 
 **Live Demo:** https://taskmanagernp-ashen.vercel.app
 
@@ -6,7 +6,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Auth Page
 ![](screenshots/login.png)
@@ -34,7 +34,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-## 🚀 Deployment Stack
+##  Deployment Stack
 
 | Service | Platform | Purpose |
 |---------|----------|---------|
@@ -51,7 +51,7 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 mern-taskmanager/
@@ -124,7 +124,7 @@ mern-taskmanager/
 
 ---
 
-## ✨ Features
+##  Features
 
 ### Backend
 - **JWT Authentication** — Register, login, protected routes
@@ -139,10 +139,10 @@ mern-taskmanager/
 - **Payment Tracking** — Full transaction history in MongoDB
 
 ### Premium Features
-- 📧 **Email Reminders** — Daily task deadline reminders at 8 AM
-- 🧾 **Payment Receipt** — Themed HTML receipt via email
-- ⭐ **Premium Badge** — Visible badge in navbar
-- 🔔 **Notification Settings** — Control reminder frequency
+-  **Email Reminders** — Daily task deadline reminders at 8 AM
+-  **Payment Receipt** — Themed HTML receipt via email
+-  **Premium Badge** — Visible badge in navbar
+-  **Notification Settings** — Control reminder frequency
 
 ### Frontend
 - Auth flow with JWT stored in localStorage
@@ -159,7 +159,7 @@ mern-taskmanager/
 
 ---
 
-## 🛠️ Local Setup
+##  Local Setup
 
 ### Prerequisites
 - Node.js v18+
@@ -242,7 +242,7 @@ Or set `MOCK_PAYMENTS=true` to skip Khalti entirely and simulate a successful pa
 
 ---
 
-## 🚀 Production Deployment
+##  Production Deployment
 
 ### Database — MongoDB Atlas (Free)
 1. Create account at [cloud.mongodb.com](https://cloud.mongodb.com)
@@ -326,7 +326,7 @@ REACT_APP_API_URL=https://your-render-url.onrender.com/api
 
 ---
 
-## 💳 Payment Flow
+##  Payment Flow
 
 ```
 User clicks "Upgrade to Premium"
@@ -352,7 +352,7 @@ User sees Premium badge
 
 ---
 
-## 📧 Email System (Resend)
+##  Email System (Resend)
 
 Three automated emails:
 
@@ -367,7 +367,7 @@ Three automated emails:
 
 ---
 
-## 🧰 Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -391,7 +391,7 @@ Three automated emails:
 
 ---
 
-## 🐛 Known Issues & Solutions
+##  Known Issues & Solutions
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
@@ -406,12 +406,12 @@ Three automated emails:
 
 ---
 
-## 📄 License
+##  License
 MIT
 
 ---
 
-## 👤 Author
+##  Author
 
 **Sabin Sapkota**
 - GitHub: [@sabin770](https://github.com/sabin770)
@@ -419,7 +419,7 @@ MIT
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - [Khalti](https://khalti.com) — Nepal's leading payment gateway
 - [Resend](https://resend.com) — Modern email API
