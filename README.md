@@ -2,7 +2,7 @@
 
 **Live Demo:** https://taskmanagernp-ashen.vercel.app
 
-A production-ready task management application built with the MERN stack (MongoDB, Express, React, Node.js) featuring **Khalti payment integration**, **premium subscriptions**, and **automated email reminders via Resend**.
+A production-ready task management application built with the MERN stack (MongoDB, Express, React, Node.js) featuring **Khalti payment integration**, **premium subscriptions**, **Cloudinary profile pictures**, and **automated email reminders via Resend**.
 
 ---
 
@@ -13,6 +13,9 @@ A production-ready task management application built with the MERN stack (MongoD
 
 ### Dashboard View
 ![](screenshots/dashboard.png)
+
+### Profile Page
+![](screenshots/profile.png)
 
 ### Premium Payment Page
 ![](screenshots/premium-page.png)
@@ -39,12 +42,12 @@ A production-ready task management application built with the MERN stack (MongoD
 | Backend | **Render** | Node/Express API, free tier |
 | Database | **MongoDB Atlas** | Cloud database, 512MB free |
 | Email | **Resend** | Transactional emails, 100/day free |
+| Media | **Cloudinary** | Profile picture storage, 25GB free |
 
 ### Live URLs
-```
-Frontend:  https://taskmanagernp-ashen.vercel.app
-Backend:   https://your-service-name.onrender.com
-```
+
+- Frontend: https://taskmanagernp-ashen.vercel.app
+- Backend: https://your-service-name.onrender.com
 
 ---
 
@@ -54,25 +57,27 @@ Backend:   https://your-service-name.onrender.com
 mern-taskmanager/
 ├── backend/
 │   ├── config/
-│   │   └── db.js                    # MongoDB connection
+│   │   ├── db.js                 # MongoDB connection
+│   │   └── cloudinary.js         # Cloudinary SDK configuration
 │   ├── middleware/
-│   │   ├── auth.js                  # JWT authentication middleware
-│   │   └── errorHandler.js          # Global error handler
+│   │   ├── auth.js               # JWT authentication middleware
+│   │   └── errorHandler.js       # Global error handler
 │   ├── models/
-│   │   ├── User.js                  # User schema (bcrypt + JWT)
-│   │   ├── Task.js                  # Task schema
-│   │   └── Payment.js               # Payment transaction history
+│   │   ├── User.js               # User schema (bcrypt + JWT + avatar)
+│   │   ├── Task.js               # Task schema
+│   │   └── Payment.js            # Payment transaction history
 │   ├── routes/
-│   │   ├── auth.js                  # Register, Login, Profile
-│   │   ├── tasks.js                 # Full CRUD for tasks
-│   │   └── payment.js               # Khalti payment routes
+│   │   ├── auth.js               # Register, Login, Profile, Avatar upload
+│   │   ├── tasks.js              # Full CRUD for tasks
+│   │   └── payment.js            # Khalti payment routes
 │   ├── services/
-│   │   ├── emailService.js          # Resend email notifications
-│   │   ├── khaltiService.js         # Khalti API integration
-│   │   └── reminderCron.js          # Automated task reminder cron
+│   │   ├── emailService.js       # Resend email notifications
+│   │   ├── khaltiService.js      # Khalti API integration + mock mode
+│   │   └── reminderCron.js       # Automated task reminder cron
 │   ├── .env.example
+│   ├── .gitignore
 │   ├── package.json
-│   └── server.js                    # Express app entry point
+│   └── server.js                 # Express app entry point
 │
 ├── frontend/
 │   ├── public/
@@ -85,17 +90,27 @@ mern-taskmanager/
 │       │   ├── TaskCard.js
 │       │   ├── TaskModal.js
 │       │   ├── PrivateRoute.js
-│       │   └── PremiumBadge.js
+│       │   ├── PremiumBadge.js
+│       │   ├── Footer.js
+│       │   ├── Toggle.js
+│       │   ├── HoldButton.js
+│       │   ├── Skeleton.js
+│       │   └── icons.js          # Custom SVG icon set
 │       ├── context/
 │       │   └── AuthContext.js
 │       ├── hooks/
 │       │   ├── useTasks.js
-│       │   └── usePremium.js
+│       │   ├── usePremium.js
+│       │   ├── useMagnetic.js    # Magnetic button interaction
+│       │   └── useTilt.js        # Pointer-tilt card interaction
 │       ├── pages/
 │       │   ├── AuthPage.js
 │       │   ├── Dashboard.js
+│       │   ├── ProfilePage.js    # Profile + avatar upload
 │       │   ├── PremiumPage.js
-│       │   └── KhaltiCallback.js
+│       │   ├── KhaltiCallback.js
+│       │   ├── TermsPage.js
+│       │   └── PrivacyPage.js
 │       ├── utils/
 │       │   └── api.js
 │       ├── App.js
@@ -117,26 +132,30 @@ mern-taskmanager/
 - **Full Task CRUD** — Create, Read, Update, Delete tasks
 - **Filtering & Search** — Filter by status, priority; search by title/description
 - **Task Stats** — Per-user counts by status
-- **Khalti Payment Integration** — Two-step payment verification
+- **Khalti Payment Integration** — Two-step payment verification, with a mock mode for development
+- **Cloudinary Avatar Upload** — Profile picture upload with automatic face-centered cropping
 - **Email Notifications** — Welcome emails, payment receipts, task reminders via Resend
 - **Cron Jobs** — Automated daily reminders at 8:00 AM
 - **Payment Tracking** — Full transaction history in MongoDB
 
 ### Premium Features
 -  **Email Reminders** — Daily task deadline reminders at 8 AM
--  **Payment Receipt** — Beautiful HTML receipt via email
+-  **Payment Receipt** — Themed HTML receipt via email
 -  **Premium Badge** — Visible badge in navbar
 -  **Notification Settings** — Control reminder frequency
 
 ### Frontend
 - Auth flow with JWT stored in localStorage
+- Profile page with Cloudinary avatar upload
 - Dashboard with task grid and live stats
 - Status tabs, priority filter, search and sort
 - Create/Edit task modal
 - Progress bar showing completion %
 - Toast notifications
+- Skeleton loading states
 - Premium upgrade page with Khalti payment
-- Responsive design
+- Terms of Service and Privacy Policy pages
+- Fully responsive, mobile-first design
 
 ---
 
@@ -173,6 +192,15 @@ KHALTI_LIVE_SECRET_KEY=your_khalti_key
 KHALTI_URL=https://dev.khalti.com/api/v2/
 KHALTI_AFTER_PAYMENT_URL=http://localhost:3000/khalti-payment
 
+# Set to true to simulate successful payments without calling Khalti at all —
+# useful while developing, or if Khalti's sandbox is temporarily unreachable
+MOCK_PAYMENTS=false
+
+# Cloudinary (profile picture uploads) — from cloudinary.com dashboard
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret
+
 # For local development use Gmail SMTP
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
@@ -186,19 +214,31 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxx
 CLIENT_URL=http://localhost:3000
 ```
 
-### 3. Run Development Servers
+### 3. Configure Frontend
+```bash
+cd frontend
+```
+
+Create `.env`:
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+### 4. Run Development Servers
 ```bash
 npm run dev
 ```
 - Backend → `http://localhost:5000`
 - Frontend → `http://localhost:3000`
 
-### 4. Test Khalti Payment
-```
-Mobile: 9800000005
-MPIN:   1111
-OTP:    987654
-```
+### 5. Test Khalti Payment
+Using Khalti's sandbox (`KHALTI_URL=https://dev.khalti.com/api/v2/` with a test secret key from your Khalti merchant dashboard → Keys):
+
+- Khalti ID: `9800000000` – `9800000005`
+- MPIN: `1111`
+- OTP: `987654`
+
+Or set `MOCK_PAYMENTS=true` to skip Khalti entirely and simulate a successful payment, useful while Khalti's sandbox is down or for quick local testing.
 
 ---
 
@@ -215,19 +255,7 @@ OTP:    987654
 2. New → Web Service → select repo
 3. Set **Root Directory** to `backend`
 4. Set **Build Command** to `npm install` and **Start Command** to `npm start`
-5. Add environment variables in the **Environment** tab:
-```
-NODE_ENV=production
-PORT=8080
-MONGO_URI=your_atlas_uri
-JWT_SECRET=your_secret
-JWT_EXPIRE=30d
-KHALTI_LIVE_SECRET_KEY=your_key
-KHALTI_URL=https://dev.khalti.com/api/v2/
-KHALTI_AFTER_PAYMENT_URL=https://your-vercel-url.vercel.app/khalti-payment
-RESEND_API_KEY=your_resend_key
-CLIENT_URL=https://your-vercel-url.vercel.app
-```
+5. Add environment variables in the **Environment** tab (same keys as the local `.env` above, with production values — `KHALTI_URL` set to `https://khalti.com/api/v2/` with a **live** secret key if accepting real payments, `CLIENT_URL` and `KHALTI_AFTER_PAYMENT_URL` pointing at your actual Vercel domain)
 6. Deploy — Render auto-detects Node.js and redeploys automatically on every push to `main`
 
 ### Frontend — Vercel (Free)
@@ -235,10 +263,17 @@ CLIENT_URL=https://your-vercel-url.vercel.app
 2. Import your repo
 3. Set **Root Directory** to `frontend`
 4. Add environment variable:
+
+```env
+REACT_APP_API_URL=https://your-render-url.onrender.com/api
 ```
-REACT_APP_API_URL=https:http://0.0.0.0:8080/api
-```
+
 5. Deploy
+
+### Media — Cloudinary (Free)
+1. Go to [cloudinary.com](https://cloudinary.com) → sign up free
+2. Copy **Cloud name**, **API Key**, **API Secret** from the dashboard
+3. Add all three to Render's environment variables
 
 ### Email — Resend (Free, 100 emails/day)
 1. Go to [resend.com](https://resend.com) → sign up free
@@ -257,6 +292,7 @@ REACT_APP_API_URL=https:http://0.0.0.0:8080/api
 | POST | `/api/auth/login` | Login user | ❌ |
 | GET | `/api/auth/me` | Get current user | ✅ |
 | PUT | `/api/auth/profile` | Update profile | ✅ |
+| POST | `/api/auth/avatar` | Upload profile picture | ✅ |
 
 ### Tasks
 | Method | Endpoint | Description | Auth |
@@ -280,6 +316,7 @@ REACT_APP_API_URL=https:http://0.0.0.0:8080/api
 | PUT | `/api/payment/notifications` | Update preferences | ✅ |
 
 ### Query Parameters (GET /api/tasks)
+
 ```
 ?status=todo|in-progress|completed
 ?priority=low|medium|high
@@ -339,6 +376,8 @@ Three automated emails:
 | Auth | JWT + bcryptjs |
 | Validation | express-validator |
 | Payments | Khalti API v2 |
+| Media Storage | Cloudinary |
+| File Uploads | Multer |
 | Emails | Resend (production) / Nodemailer (local) |
 | Cron Jobs | node-cron |
 | Frontend | React 18 |
@@ -361,6 +400,9 @@ Three automated emails:
 | Email timeout in production | Render restricts SMTP ports | Switched to Resend (HTTPS) |
 | CORS error on Vercel | Wrong CLIENT_URL in Render | Allow all `*.vercel.app` in CORS config |
 | dotenv not loading | Loaded after require() calls | Move `dotenv.config()` to first line |
+| Khalti payment hangs indefinitely | No request timeout set on axios | Added 15s timeout to Khalti calls, 20s to frontend axios instance |
+| Khalti returns 401 Invalid token | Live secret key used against sandbox URL (or vice versa) | Match `KHALTI_URL` and `KHALTI_LIVE_SECRET_KEY` to the same environment (both live, or both test) |
+| Khalti sandbox unreachable | Third-party outage | Added `MOCK_PAYMENTS` flag to simulate payments during development |
 
 ---
 
@@ -381,7 +423,9 @@ MIT
 
 - [Khalti](https://khalti.com) — Nepal's leading payment gateway
 - [Resend](https://resend.com) — Modern email API
+- [Cloudinary](https://cloudinary.com) — Image hosting and transformation
 - [Render](https://render.com) — Backend hosting
 - [Vercel](https://vercel.com) — Frontend hosting
 - [MongoDB Atlas](https://cloud.mongodb.com) — Cloud database
 - All open-source contributors
+
