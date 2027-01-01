@@ -134,21 +134,76 @@ router.get('/me', protect, async (req, res) => {
 });
 
 // @route  PUT /api/auth/profile
-// @desc   Update user profile
+// @desc   Update name and/or email
 // @access Private
-router.put('/profile', protect, async (req, res, next) => {
-  try {
-    const { name } = req.body;
-    const user = await User.findByIdAndUpdate(
-      req.user._id,
-      { name },
-      { new: true, runValidators: true }
-    );
-    res.json({ success: true, user: publicUser(user) });
-  } catch (error) {
-    next(error);
+router.put(
+  '/profile',
+  protect,
+  [
+    body('name').trim().notEmpty().withMessage('Name is required'),
+    body('email').isEmail().withMessage('Please enter a valid email'),
+  ],
+  async (req, res, next) => {
+    const validationError = validate(req, res);
+    if (validationError) return;
+
+    try {
+      const { name, email } = req.body;
+      const normalizedEmail = email.toLowerCase();
+
+      if (normalizedEmail !== req.user.email) {
+        const taken = await User.findOne({ email: normalizedEmail });
+        if (taken) {
+          return res.status(400).json({ success: false, message: 'That email is already in use' });
+        }
+      }
+
+      const user = await User.findByIdAndUpdate(
+        req.user._id,
+        { name, email: normalizedEmail },
+        { new: true, runValidators: true }
+      );
+      res.json({ success: true, user: publicUser(user) });
+    } catch (error) {
+      next(error);
+    }
   }
-});
+);
+
+// @route  PUT /api/auth/password
+// @desc   Change password (requires current password)
+// @access Private
+router.put(
+  '/password',
+  protect,
+  [
+    body('currentPassword').notEmpty().withMessage('Current password is required'),
+    body('newPassword')
+      .isLength({ min: 6 })
+      .withMessage('New password must be at least 6 characters'),
+  ],
+  async (req, res, next) => {
+    const validationError = validate(req, res);
+    if (validationError) return;
+
+    try {
+      const { currentPassword, newPassword } = req.body;
+
+      const user = await User.findById(req.user._id).select('+password');
+      const isMatch = await user.matchPassword(currentPassword);
+      if (!isMatch) {
+        return res.status(401).json({ success: false, message: 'Current password is incorrect' });
+      }
+
+      user.password = newPassword; // pre-save hook hashes it
+      await user.save();
+
+      res.json({ success: true, message: 'Password updated' });
+    } catch (error) {
+      next(error);
+    }
+  }
+);
 
 // @route  POST /api/auth/avatar
 // @desc   Upload/replace profile picture
