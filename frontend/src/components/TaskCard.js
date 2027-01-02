@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import { MoreIcon, EditIcon, CycleIcon, TrashIcon, CalendarIcon, AlertIcon } from './icons';
 import HoldButton from './HoldButton';
@@ -7,6 +8,7 @@ import useTilt from '../hooks/useTilt';
 export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const tilt = useTilt(4);
+  const navigate = useNavigate();
 
   const statusCycle = { todo: 'in-progress', 'in-progress': 'completed', completed: 'todo' };
   const statusLabel = { todo: 'To Do', 'in-progress': 'In Progress', completed: 'Completed' };
@@ -56,19 +58,20 @@ export default function TaskCard({ task, onEdit, onDelete, onStatusChange }) {
         </div>
       </div>
 
-      {/* Title */}
-      <h3 style={{
-        ...styles.title,
-        textDecoration: task.status === 'completed' ? 'line-through' : 'none',
-        opacity: task.status === 'completed' ? 0.5 : 1,
-      }}>
-        {task.title}
-      </h3>
+      {/* Title + description — clickable through to the full detail page */}
+      <div onClick={() => navigate(`/tasks/${task._id}`)} style={{ cursor: 'pointer' }}>
+        <h3 style={{
+          ...styles.title,
+          textDecoration: task.status === 'completed' ? 'line-through' : 'none',
+          opacity: task.status === 'completed' ? 0.5 : 1,
+        }}>
+          {task.title}
+        </h3>
 
-      {/* Description */}
-      {task.description && (
-        <p style={styles.description}>{task.description}</p>
-      )}
+        {task.description && (
+          <p style={{ ...styles.description, marginTop: 6 }}>{task.description}</p>
+        )}
+      </div>
 
       {/* Tags */}
       {task.tags?.length > 0 && (
